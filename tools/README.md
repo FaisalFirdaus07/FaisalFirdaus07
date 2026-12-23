@@ -7,7 +7,7 @@ Scripts that draw the SVG images in `assets/`. They use only the Python standard
 | `make_header.py` | `assets/header.svg` | by hand |
 | `make_toolkit.py` | `assets/toolkit.svg` | by hand |
 | `make_divider.py` | `assets/divider.svg` | by hand |
-| `make_text_panels.py` | `assets/about.svg`, `assets/heading_*.svg`, `assets/projects/p0*.svg` | by hand |
+| `make_text_panels.py` | `assets/about.svg`, `assets/languages.svg`, `assets/heading_*.svg`, `assets/projects/p0*.svg` | by hand |
 | `make_contrib3d.py` | `assets/contrib3d.svg` | daily, by `.github/workflows/contrib3d.yml` |
 
 ```bash

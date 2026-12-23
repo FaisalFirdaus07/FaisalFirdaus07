@@ -14,6 +14,10 @@
   <img src="assets/about.svg" width="100%" alt="About. I come from Gunadarma University, Indonesia, and I am now in the double-degree M2 Health AI programme at Université Bourgogne Europe in Dijon, France. Before that I worked as a lab engineer in embedded systems. I build AI that works as a second opinion for clinicians: I train and test deep learning models on medical images, such as liver tumours on MRI and tuberculosis on chest X-rays, and package them so a doctor can compare the model's answer with their own reading. 01 Train: 3D U-Net on liver MRI; ConvNeXt V2 on chest X-rays, checked with 5-fold cross-validation. 02 Check: recall on the disease class comes first, 119 of 120 TB cases caught on the test set. 03 Hand over: command-line tools, Docker images and Gradio demos that run on an ordinary CPU. Research and coursework projects; none of them is a certified medical device." />
 </p>
 
+<p align="center">
+  <img src="assets/languages.svg" width="100%" alt="Languages: Indonesian, native; English, working language; French, A2 (low)." />
+</p>
+
 <img src="assets/heading_projects.svg" width="100%" alt="Projects" />
 
 <p align="center">

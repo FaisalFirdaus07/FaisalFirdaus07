@@ -172,6 +172,51 @@ svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBo
        *body, brect, '</svg>']
 write("about.svg", "\n".join(svg))
 
+# ---------------------------------------------------------------- languages panel
+# level: number of CEFR segments lit (A1..C2 = 1..6); a .5 lights half a segment
+LANGS = [
+    ("INDONESIAN", "NATIVE", 6, PINK),
+    ("ENGLISH", "WORKING LANGUAGE", None, CYAN),
+    ("FRENCH", "A2 (LOW)", 1.5, GOLD),
+]
+CEFR = ["A1", "A2", "B1", "B2", "C1", "C2"]
+W, PAD = 1200, 40
+GAP = 20
+cw = (W - 2 * PAD - 2 * GAP) / 3
+H = 214
+s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
+     'aria-label="Languages: Indonesian, native; English, working language; French, A2 (low)">',
+     f'<defs><style>{font_css("orbitron", "mono400", "mono600")}</style>{GLOW}</defs>',
+     f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="6" fill="{BG}" stroke="{LINE}"/>',
+     f'<text x="{PAD}" y="52" font-family="Orbitron,sans-serif" font-weight="800" font-size="24" letter-spacing="3" fill="{PINK}" filter="url(#glow)">&gt; LANGUAGES</text>',
+     f'<text x="{W - PAD}" y="50" text-anchor="end" font-family="JBMono,monospace" font-weight="600" font-size="13" letter-spacing="2" fill="{LAV}">CEFR SCALE // A1 TO C2</text>']
+for i, (name, level, lit, col) in enumerate(LANGS):
+    x0 = PAD + i * (cw + GAP)
+    y0 = 78
+    s.append(f'<rect x="{x0:.0f}" y="{y0}" width="{cw:.0f}" height="112" fill="{PANEL}" stroke="{LINE}"/>')
+    s.append(f'<rect x="{x0:.0f}" y="{y0}" width="4" height="112" fill="{col}" filter="url(#glow)"/>')
+    s.append(f'<text x="{x0 + 22:.0f}" y="{y0 + 34}" font-family="JBMono,monospace" font-weight="600" font-size="20" fill="{WHITE}">{name}</text>')
+    s.append(f'<text x="{x0 + cw - 18:.0f}" y="{y0 + 34}" text-anchor="end" font-family="JBMono,monospace" font-weight="600" font-size="15" letter-spacing="1" fill="{col}">{level}</text>')
+    seg_w = (cw - 44 - 5 * 6) / 6
+    for k, lab in enumerate(CEFR if lit is not None else []):
+        sx = x0 + 22 + k * (seg_w + 6)
+        sy = y0 + 54
+        s.append(f'<rect x="{sx:.1f}" y="{sy}" width="{seg_w:.1f}" height="14" fill="none" stroke="{LINE}" stroke-width="1.5"/>')
+        if lit is not None and k < lit:
+            frac = min(1.0, lit - k)
+            fw = seg_w * frac
+            delay = 0.4 + i * 0.3 + k * 0.18
+            total = delay + 0.35
+            s.append(f'<rect x="{sx:.1f}" y="{sy}" width="{fw:.1f}" height="14" fill="{col}" filter="url(#glow)">'
+                     f'<animate attributeName="width" values="0;0;{fw:.1f}" keyTimes="0;{delay / total:.3f};1" dur="{total:.2f}s" fill="freeze"/>'
+                     f'<animate attributeName="opacity" values="1;0.6;1" dur="3s" begin="{2 + k * 0.2:.1f}s" repeatCount="indefinite"/></rect>')
+        s.append(f'<text x="{sx + seg_w / 2:.1f}" y="{sy + 36}" text-anchor="middle" font-family="JBMono,monospace" font-size="13" fill="{LAV}">{lab}</text>')
+    if lit is None:
+        s.append(f'<text x="{x0 + 22:.0f}" y="{y0 + 72}" font-family="JBMono,monospace" font-size="15" fill="{BODY}">'
+                 'Used daily in study and code.</text>')
+s.append('</svg>')
+write("languages.svg", "\n".join(s))
+
 # ---------------------------------------------------------------- project cards
 PROJECTS = [
     ("p01.svg", "P-01 // MRI", "GROUP, ONGOING", "3D liver and tumour segmentation",
