@@ -1,0 +1,20 @@
+# Fonts and icons are only needed to redraw the header and toolkit locally (see tools/README.md)
+tools/fonts/
+tools/icons/
+
+# Python
+__pycache__/
+*.pyc
+
+# Workflow scratch
+calendar.json
+
+# Secrets and editors
+.env
+.env.*
+*.key
+*.pem
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
