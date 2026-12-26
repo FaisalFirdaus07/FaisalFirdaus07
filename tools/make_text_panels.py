@@ -234,9 +234,9 @@ PROJECTS = [
     ("p05.svg", "P-05 // LLM", "PERSONAL", "Light QA API",
      "Question answering with MiniLM retrieval and Qwen2.5-1.5B, served from Hugging Face Spaces.",
      "FastAPI · Docker", CYAN),
-    ("p06.svg", "P-06 // IOT", "GUNADARMA", "Location tracking",
-     "ESP32 with IMU and GNSS; a BiLSTM with attention and a Kalman filter fuse the two signals.",
-     "FreeRTOS · PyTorch", PINK),
+    ("p07.svg", "P-06 // FORENSICS", "PERSONAL", "Image manipulation localization",
+     "Dual-stream U-Net (RGB + noise) that marks the edited regions of a photo: F1 0.728 on synthetic edits, 0.469 on the cross-dataset CASIA v1 test.",
+     "PyTorch · OpenCV · Gradio", PINK),
 ]
 CW_, CPAD, T_SIZE, T_LH = 600, 28, 19, 28
 texts = [wrap([(p[4], "b")], T_SIZE, CW_ - 2 * CPAD) for p in PROJECTS]

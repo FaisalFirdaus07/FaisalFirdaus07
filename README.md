@@ -26,7 +26,7 @@
   <a href="https://github.com/FaisalFirdaus07/Tem-nanoparticle-segmentation"><img src="assets/projects/p03.svg" width="49%" alt="Nanoparticles in TEM images (group project): classical pipeline, mean DICE 0.658 on 136 images." /></a>
   <a href="https://github.com/AlzGraph-Research/Graph-Based-Multi-Agent-System-for-Alzheimer-s-Desease"><img src="assets/projects/p04.svg" width="49%" alt="AlzGraph (group of 4): LLM agents build an Alzheimer's knowledge graph; my part is PubMed retrieval through synonyms and MeSH terms." /></a>
   <a href="https://huggingface.co/spaces/FriestaWeruya/light-qa-api"><img src="assets/projects/p05.svg" width="49%" alt="Light QA API (personal): question answering with MiniLM retrieval and Qwen2.5-1.5B on Hugging Face Spaces." /></a>
-  <a href="https://github.com/FaisalFirdaus07/Location-System"><img src="assets/projects/p06.svg" width="49%" alt="Location tracking (Gunadarma): ESP32 with IMU and GNSS, fused by a BiLSTM with attention and a Kalman filter." /></a>
+  <a href="https://github.com/FaisalFirdaus07/Image-Manipulation-Localization"><img src="assets/projects/p07.svg" width="49%" alt="Image manipulation localization (personal): dual-stream U-Net (RGB + noise) that marks the edited regions of a photo; F1 0.728 on synthetic edits and 0.469 on the cross-dataset CASIA v1 test." /></a>
 </p>
 
 <img src="assets/divider.svg" width="100%" alt="" />
